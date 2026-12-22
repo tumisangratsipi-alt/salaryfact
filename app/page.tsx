@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Calculator from "./Calculator";
 import { JOB_CATEGORIES, JOB_CATEGORY_KEYS, STATE_MEDIAN_SALARIES, formatCurrency } from "@/lib/salary-data";
 
@@ -75,14 +76,14 @@ export default function Home() {
         }}
       >
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between flex-wrap gap-y-2">
-          <a
+          <Link
             href="/"
             className="font-display font-bold text-lg tracking-tight flex items-center gap-2"
             style={{ color: "var(--text-primary)", textDecoration: "none" }}
           >
             <img src="/logo.png" alt="SalaryFact logo" style={{ height: "28px", width: "auto" }} />
             <span style={{ whiteSpace: "nowrap" }}><span className="text-gradient-1">salary</span>fact.com</span>
-          </a>
+          </Link>
 
             {/* Mobile/tablet: single CTA */}
             <a href="https://calcmoney.io/calculators/salary-to-hourly" target="_blank" rel="noopener" className="sm:hidden text-xs px-3 py-1 rounded-full font-semibold whitespace-nowrap flex-shrink-0" style={{ color: "var(--color-accent)", border: "1px solid var(--color-accent-dark)", textDecoration: "none" }}>More Tools →</a>
@@ -171,13 +172,13 @@ export default function Home() {
             ))}
           </div>
           <p className="text-xs mt-3" style={{ color: "var(--text-muted)" }}>
-            <a href="/state/dc" style={{ color: "var(--amber-500)", textDecoration: "none" }}>Washington D.C.</a>
+            <Link href="/state/dc" style={{ color: "var(--amber-500)", textDecoration: "none" }}>Washington D.C.</Link>
             {" · "}
-            <a href="/state/ak" style={{ color: "var(--amber-500)", textDecoration: "none" }}>Alaska</a>
+            <Link href="/state/ak" style={{ color: "var(--amber-500)", textDecoration: "none" }}>Alaska</Link>
             {" · "}
-            <a href="/state/ct" style={{ color: "var(--amber-500)", textDecoration: "none" }}>Connecticut</a>
+            <Link href="/state/ct" style={{ color: "var(--amber-500)", textDecoration: "none" }}>Connecticut</Link>
             {" · "}
-            <a href="/state/co" style={{ color: "var(--amber-500)", textDecoration: "none" }}>Colorado</a>
+            <Link href="/state/co" style={{ color: "var(--amber-500)", textDecoration: "none" }}>Colorado</Link>
             {" · and all 50 states"}
           </p>
         </section>
