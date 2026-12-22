@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Calculator from "@/app/Calculator";
 import {
   JOB_CATEGORIES,
@@ -144,14 +145,14 @@ export default async function CategoryPage({
         style={{ background: "rgba(9,9,11,0.95)", borderColor: "var(--border)", backdropFilter: "blur(8px)" }}
       >
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-          <a
+          <Link
             href="/"
             className="font-bold text-lg tracking-tight flex items-center gap-2"
             style={{ color: "var(--text-primary)", textDecoration: "none" }}
           >
             <img src="/logo.png" alt="SalaryFact logo" style={{ height: "28px", width: "auto" }} />
             <span style={{ whiteSpace: "nowrap" }}><span className="text-gradient-1">salary</span>fact.com</span>
-          </a>
+          </Link>
           <span className="text-xs" style={{ color: "var(--text-muted)" }}>
             Data: BLS OEWS May 2025
           </span>
@@ -161,7 +162,7 @@ export default async function CategoryPage({
       <main className="max-w-2xl mx-auto px-4 py-10 flex-1">
         {/* Breadcrumb */}
         <nav className="text-xs mb-6" style={{ color: "var(--text-muted)" }}>
-          <a href="/" style={{ color: "var(--amber-500)", textDecoration: "none" }}>SalaryFact</a>
+          <Link href="/" style={{ color: "var(--amber-500)", textDecoration: "none" }}>SalaryFact</Link>
           {" / "}
           <span>{category.label}</span>
         </nav>

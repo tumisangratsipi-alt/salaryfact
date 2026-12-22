@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Script from "next/script";
 import Calculator from "@/app/Calculator";
 import { NATIONAL_MEDIAN, formatCurrency } from "@/lib/salary-data";
@@ -156,7 +157,7 @@ export default async function CityPage({
         }}
       >
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-          <a
+          <Link
             href="/"
             className="font-bold text-lg tracking-tight flex items-center gap-2"
             style={{ color: "var(--text-primary)", textDecoration: "none" }}
@@ -167,7 +168,7 @@ export default async function CityPage({
               style={{ height: "28px", width: "auto" }}
             />
             <span style={{ whiteSpace: "nowrap" }}><span className="text-gradient-1">salary</span>fact.com</span>
-          </a>
+          </Link>
           <span className="text-xs" style={{ color: "var(--text-muted)" }}>
             Data: BLS OEWS May 2025
           </span>
@@ -177,13 +178,13 @@ export default async function CityPage({
       <main className="max-w-2xl mx-auto px-4 py-10 flex-1">
         {/* Breadcrumb */}
         <nav className="text-xs mb-6" style={{ color: "var(--text-muted)" }}>
-          <a href="/" style={{ color: "var(--amber-500)", textDecoration: "none" }}>
+          <Link href="/" style={{ color: "var(--amber-500)", textDecoration: "none" }}>
             SalaryFact
-          </a>
+          </Link>
           {" / "}
-          <a href="/city" style={{ color: "var(--amber-500)", textDecoration: "none" }}>
+          <Link href="/city" style={{ color: "var(--amber-500)", textDecoration: "none" }}>
             Cities
-          </a>
+          </Link>
           {" / "}
           <span>{city.name}</span>
         </nav>

@@ -13,6 +13,7 @@ import {
 import { resolveSalaryRoute, type SalaryRouteResult } from "@/lib/routingLogic";
 import { logTelemetry } from "@/actions/logTelemetry";
 import { captureEmail } from "@/actions/captureEmail";
+import CalcMoneyResultBridge from "@/app/CalcMoneyResultBridge";
 
 function DiffBadge({ amount }: { amount: number }) {
   const isPos = amount >= 0;
@@ -177,18 +178,10 @@ function ResultCard({ result, salary }: { result: SalaryResult; salary: number }
 
       <ShareButtons result={result} salary={salary} />
 
+      <CalcMoneyResultBridge salary={salary} />
+
       {/* CTAs */}
       <div className="mt-6 space-y-3">
-        <a
-          href="https://calcmoney.io/calculators/salary-to-hourly"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-orbital block w-full text-center py-3"
-          style={{ textDecoration: "none" }}
-        >
-          How much of {formatCurrency(salary)} do you actually keep? After-tax by state at CalcMoney &rarr;
-        </a>
-
         <div className="pt-3 border-t" style={{ borderColor: "var(--border-subtle, rgba(255,255,255,0.06))" }}>
           <p className="text-xs font-bold mb-2" style={{ color: "var(--text-muted)" }}>Related tools</p>
           <div className="flex flex-col gap-2">
